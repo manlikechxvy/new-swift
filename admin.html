@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Admin — Swift Charge Accessories</title>
+  <link rel="icon" href="images/swift-charge-accessories-logo.jpg"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent:#7714be; --accent-dark:#5a0d92; --accent-light:#f3e8ff;
+      --green:#10b981; --red:#ef4444; --wa:#25D366;
+      --bg:#f5f3f8; --card:#fff; --border:#e5e7eb;
+      --text:#111827; --text2:#374151; --muted:#6b7280;
+      --shadow:0 4px 16px rgba(15,23,42,0.08);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    h1,h2,h3,h4{font-family:'Syne',sans-serif}
+    .hidden{display:none!important}
+    .admin-shell{display:flex;min-height:100vh}
+    .sidebar{width:220px;background:#0f172a;color:#e2e8f0;display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100}
+    .sidebar-brand{padding:20px 20px 14px;border-bottom:1px solid #1e293b}
+    .sidebar-brand h2{font-size:1rem;color:#fff}
+    .sidebar-brand p{font-size:12px;color:#64748b;margin-top:2px}
+    .sidebar-nav{flex:1;padding:12px 0}
+    .nav-item{display:flex;align-items:center;gap:10px;padding:11px 20px;color:#94a3b8;cursor:pointer;font-size:14px;font-weight:600;transition:all 0.15s;border:none;background:none;width:100%;text-align:left}
+    .nav-item:hover{background:#1e293b;color:#fff}
+    .nav-item.active{background:var(--accent);color:#fff}
+    .nav-item .icon{font-size:16px;width:20px;text-align:center}
+    .sidebar-footer{padding:16px 20px;border-top:1px solid #1e293b}
+    .sidebar-footer a{color:#64748b;font-size:13px;text-decoration:none}
+    .sidebar-footer a:hover{color:#fff}
+    .main-area{margin-left:220px;flex:1;min-height:100vh}
+    .topbar{background:var(--card);border-bottom:1px solid var(--border);padding:16px 28px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+    .topbar h1{font-size:1.25rem}
+    .page-content{padding:28px}
+    .card{background:var(--card);border-radius:14px;padding:24px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:24px}
+    .card-title{font-size:1rem;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center}
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+    .stat-card{background:var(--card);border-radius:14px;padding:20px;box-shadow:var(--shadow);border:1px solid var(--border)}
+    .stat-label{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}
+    .stat-value{font-size:2rem;font-weight:800;font-family:'Syne',sans-serif}
+    .stat-card.accent .stat-value{color:var(--accent)}
+    .stat-card.green  .stat-value{color:var(--green)}
+    .stat-card.blue   .stat-value{color:#3b82f6}
+    .stat-card.orange .stat-value{color:#f59e0b}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th{text-align:left;padding:10px 14px;font-weight:700;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:0.5px;border-bottom:2px solid var(--border)}
+    td{padding:12px 14px;border-bottom:1px solid var(--bg);vertical-align:middle}
+    tr:last-child td{border-bottom:none}
+    tr:hover td{background:#fafafa}
+    .product-thumb{width:44px;height:44px;object-fit:cover;border-radius:8px}
+    .td-name{font-weight:600;max-width:200px}
+    .td-actions{display:flex;gap:6px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;font-size:14px;transition:all 0.15s;text-decoration:none;white-space:nowrap}
+    .btn:disabled{opacity:0.6;cursor:not-allowed}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-primary:hover{background:var(--accent-dark)}
+    .btn-secondary{background:var(--bg);color:var(--text2);border:1.5px solid var(--border)}
+    .btn-secondary:hover{background:#e9e5f5}
+    .btn-danger{background:#fee2e2;color:var(--red)}
+    .btn-danger:hover{background:#fecaca}
+    .btn-sm{padding:6px 12px;font-size:13px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .form-full{grid-column:1/-1}
+    .form-group{display:flex;flex-direction:column;gap:6px}
+    label{font-weight:600;font-size:13px;color:var(--text2)}
+    input,select,textarea{padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;color:var(--text);background:#fff;transition:border-color 0.15s}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(119,20,190,0.08)}
+    textarea{resize:vertical;min-height:80px}
+    .form-error{color:var(--red);font-size:13px}
+    .form-actions{display:flex;gap:10px;margin-top:4px}
+    .badge{padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
+    .badge-pending{background:#fef3c7;color:#92400e}
+    .badge-processing{background:#dbeafe;color:#1e40af}
+    .badge-shipped{background:#d1fae5;color:#065f46}
+    .badge-delivered{background:#dcfce7;color:#166534}
+    .badge-cancelled{background:#fee2e2;color:#991b1b}
+    .admin-login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#3b0d7a,#6d28d9)}
+    .login-card{background:#fff;border-radius:20px;padding:40px 36px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+    .login-logo{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--accent);margin-bottom:6px}
+    .login-sub{color:var(--muted);font-size:14px;margin-bottom:28px}
+    .toast{position:fixed;bottom:24px;right:24px;background:#1e293b;color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;font-weight:600;z-index:9999;transform:translateY(80px);opacity:0;transition:all 0.3s;pointer-events:none}
+    .toast.show{transform:translateY(0);opacity:1}
+    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px}
+    .modal-box{background:#fff;border-radius:16px;padding:28px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+    .modal-close{background:var(--bg);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:18px}
+    .modal-close:hover{background:var(--border)}
+    @media(max-width:768px){
+      .sidebar{width:180px}
+      .main-area{margin-left:180px}
+      .form-grid{grid-template-columns:1fr}
+      .stats-grid{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+
+<div id="loginScreen" class="admin-login">
+  <div class="login-card">
+    <div class="login-logo">Swift Charge Admin</div>
+    <p class="login-sub">Sign in to manage your store</p>
+    <div class="form-group" style="margin-bottom:14px">
+      <label for="adminEmail">Email</label>
+      <input id="adminEmail" type="email" placeholder="your@email.com" autocomplete="email">
+    </div>
+    <div class="form-group" style="margin-bottom:20px">
+      <label for="adminPass">Password</label>
+      <input id="adminPass" type="password" autocomplete="current-password">
+    </div>
+    <div id="loginErr" class="form-error" style="margin-bottom:10px"></div>
+    <button class="btn btn-primary" style="width:100%;padding:13px" onclick="adminLogin()">Login to Admin Panel</button>
+    <p style="margin-top:16px;font-size:13px;color:var(--muted);text-align:center">
+      First time? <a href="#" onclick="showSetup()" style="color:var(--accent)">Create admin account</a>
+    </p>
+  </div>
+</div>
+
+<div id="setupScreen" class="admin-login hidden">
+  <div class="login-card">
+    <div class="login-logo">Create Admin Account</div>
+    <p class="login-sub">One-time setup for your store</p>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:4px">
+      <div class="form-group"><label>Full Name</label><input id="setupName" type="text" placeholder="Your name"></div>
+      <div class="form-group"><label>Email</label><input id="setupEmail" type="email" placeholder="your@email.com"></div>
+      <div class="form-group"><label>Password</label><input id="setupPass" type="password" placeholder="At least 6 characters"></div>
+      <div class="form-group"><label>Phone</label><input id="setupPhone" type="tel" placeholder="08012345678"></div>
+    </div>
+    <div id="setupErr" class="form-error" style="margin-bottom:10px"></div>
+    <button class="btn btn-primary" style="width:100%;padding:13px;margin-top:8px" onclick="createAdmin()">Create Admin Account</button>
+    <p style="margin-top:12px;font-size:13px;text-align:center"><a href="#" onclick="showLogin()" style="color:var(--accent)">← Back to login</a></p>
+  </div>
+</div>
+
+<div id="adminShell" class="admin-shell hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <h2>Swift Charge</h2>
+      <p>Admin Panel</p>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" onclick="showPage('dashboard')" id="nav-dashboard"><span class="icon">📊</span> Dashboard</button>
+      <button class="nav-item" onclick="showPage('orders')"    id="nav-orders"><span class="icon">📦</span> Orders</button>
+      <button class="nav-item" onclick="showPage('products')"  id="nav-products"><span class="icon">🛒</span> Products</button>
+      <button class="nav-item" onclick="showPage('customers')" id="nav-customers"><span class="icon">👥</span> Customers</button>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html" target="_blank">← View Store</a><br><br>
+      <a href="#" onclick="adminLogout()" style="color:#ef4444">Logout</a>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <div class="topbar">
+      <h1 id="pageTitle">Dashboard</h1>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span style="font-size:14px;color:var(--muted)" id="adminName"></span>
+        <span style="font-size:14px;font-weight:600;color:var(--accent)">Admin</span>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <div id="page-dashboard">
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="card">
+          <div class="card-title"><span>Recent Orders</span></div>
+          <div class="table-wrap" id="recentOrdersTable"></div>
+        </div>
+      </div>
+
+      <div id="page-orders" class="hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>All Orders</span>
+            <select id="orderStatusFilter" onchange="renderOrdersPage()" style="padding:7px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:14px;font-family:inherit">
+              <option value="all">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="processing">Processing</option>
+              <option value="shipped">Shipped</option>
+              <option value="delivered">Delivered</option>
+            </select>
+          </div>
+          <div class="table-wrap" id="ordersTable"></div>
+        </div>
+      </div>
+
+      <div id="page-products" class="hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>Products <span id="productCount" style="color:var(--muted);font-weight:400;font-size:14px"></span></span>
+            <button class="btn btn-primary btn-sm" onclick="openAddProduct()">+ Add Product</button>
+          </div>
+          <div style="margin-bottom:14px">
+            <input type="search" id="productSearch" placeholder="Search products…" oninput="renderProductsPage()" style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit">
+          </div>
+          <div class="table-wrap" id="productsTable"></div>
+        </div>
+      </div>
+
+      <div id="page-customers" class="hidden">
+        <div class="card">
+          <div class="card-title"><span>Registered Customers</span></div>
+          <div class="table-wrap" id="customersTable"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="productModal" class="modal-bg hidden">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="productModalTitle">Add Product</h3>
+      <button class="modal-close" onclick="closeProductModal()">×</button>
+    </div>
+    <div class="form-grid">
+      <div class="form-group form-full">
+        <label>Product Name *</label>
+        <input id="pm-name" type="text" placeholder="e.g. Oraimo Power Bank 20,000mAh">
+      </div>
+      <div class="form-group">
+        <label>Price (₦) *</label>
+        <input id="pm-price" type="number" min="0" placeholder="e.g. 28999">
+      </div>
+      <div class="form-group">
+        <label>Category *</label>
+        <select id="pm-cat">
+          <option value="">Select category</option>
+          <option value="powerbank">Power Bank</option>
+          <option value="earbuds">Earbuds</option>
+          <option value="charger">Charger</option>
+          <option value="wireless charger">Wireless Charger</option>
+          <option value="car charger">Car Charger</option>
+          <option value="smartwatch">Smart Watch</option>
+          <option value="bluetooth speaker">Bluetooth Speaker</option>
+          <option value="phone-case">Phone Case</option>
+          <option value="cable">Cable</option>
+          <option value="phone stand">Phone Stand</option>
+          <option value="ear-piece">Earpiece</option>
+          <option value="mifi">MiFi</option>
+          <option value="wifi">WiFi Router</option>
+        </select>
+      </div>
+      <div class="form-group form-full">
+        <label>Image URL</label>
+        <input id="pm-img" type="text" placeholder="images/product.jpg or https://...">
+      </div>
+      <div class="form-group form-full">
+        <label>Description</label>
+        <textarea id="pm-desc" placeholder="Brief product description…"></textarea>
+      </div>
+    </div>
+    <div id="pm-error" class="form-error" style="margin-top:10px"></div>
+    <div class="form-actions" style="margin-top:16px">
+      <button class="btn btn-primary" onclick="saveProduct()">Save Product</button>
+      <button class="btn btn-secondary" onclick="closeProductModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+<script>
+async function adminLogin() {
+  const email = document.getElementById('adminEmail').value.trim();
+  const pass  = document.getElementById('adminPass').value;
+  const err   = document.getElementById('loginErr');
+  err.textContent = '';
+  try {
+    const user = await db.login(email, pass);
+    if (user.role !== 'admin') throw new Error('This account does not have admin access.');
+    localStorage.setItem('sc_admin', JSON.stringify(user));
+    initAdmin(user);
+  } catch(e) { err.textContent = e.message; }
+}
+
+async function createAdmin() {
+  const name  = document.getElementById('setupName').value.trim();
+  const email = document.getElementById('setupEmail').value.trim();
+  const pass  = document.getElementById('setupPass').value;
+  const phone = document.getElementById('setupPhone').value.trim();
+  const err   = document.getElementById('setupErr');
+  err.textContent = '';
+  if (!name||!email||!pass) { err.textContent = 'Please fill all fields.'; return; }
+  try {
+    await db.register(name, email, pass, phone);
+    const users = JSON.parse(localStorage.getItem('sc_users') || '[]');
+    const u = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+    if (u) { u.role = 'admin'; localStorage.setItem('sc_users', JSON.stringify(users)); }
+    const adminUser = { name, email: email.toLowerCase(), role: 'admin' };
+    localStorage.setItem('sc_admin', JSON.stringify(adminUser));
+    initAdmin(adminUser);
+  } catch(e) { err.textContent = e.message; }
+}
+
+function showSetup() {
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('setupScreen').classList.remove('hidden');
+}
+function showLogin() {
+  document.getElementById('setupScreen').classList.add('hidden');
+  document.getElementById('loginScreen').classList.remove('hidden');
+}
+function adminLogout() {
+  localStorage.removeItem('sc_admin');
+  document.getElementById('adminShell').classList.add('hidden');
+  document.getElementById('loginScreen').classList.remove('hidden');
+}
+
+function initAdmin(user) {
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('setupScreen').classList.add('hidden');
+  document.getElementById('adminShell').classList.remove('hidden');
+  document.getElementById('adminName').textContent = user.name;
+  showPage('dashboard');
+}
+
+const savedAdmin = JSON.parse(localStorage.getItem('sc_admin') || 'null');
+if (savedAdmin?.role === 'admin') initAdmin(savedAdmin);
+
+function showPage(page) {
+  ['dashboard','orders','products','customers'].forEach(p => {
+    document.getElementById('page-'+p).classList.add('hidden');
+    document.getElementById('nav-'+p).classList.remove('active');
+  });
+  document.getElementById('page-'+page).classList.remove('hidden');
+  document.getElementById('nav-'+page).classList.add('active');
+  const titles = {dashboard:'Dashboard',orders:'Orders',products:'Products',customers:'Customers'};
+  document.getElementById('pageTitle').textContent = titles[page];
+  if (page==='dashboard') renderDashboard();
+  if (page==='orders')    renderOrdersPage();
+  if (page==='products')  renderProductsPage();
+  if (page==='customers') renderCustomers();
+}
+
+async function renderDashboard() {
+  const orders = await db.getOrders();
+  const users  = await db.getAdminUsers();
+  const totalRevenue = orders.reduce((s,o)=>s+o.total,0);
+  const pending = orders.filter(o=>o.status==='pending').length;
+  document.getElementById('statsGrid').innerHTML = `
+    <div class="stat-card accent"><div class="stat-label">Total Orders</div><div class="stat-value">${orders.length}</div></div>
+    <div class="stat-card green"><div class="stat-label">Total Revenue</div><div class="stat-value">₦${totalRevenue.toLocaleString()}</div></div>
+    <div class="stat-card orange"><div class="stat-label">Pending Orders</div><div class="stat-value">${pending}</div></div>
+    <div class="stat-card blue"><div class="stat-label">Customers</div><div class="stat-value">${users.filter(u=>u.role!=='admin').length}</div></div>
+  `;
+  const recent = orders.slice(0,5);
+  if (!recent.length) {
+    document.getElementById('recentOrdersTable').innerHTML = '<p style="color:var(--muted);padding:16px 0">No orders yet.</p>';
+    return;
+  }
+  document.getElementById('recentOrdersTable').innerHTML = ordersTableHTML(recent);
+}
+
+async function renderOrdersPage() {
+  const filter = document.getElementById('orderStatusFilter').value;
+  let orders = await db.getOrders();
+  if (filter !== 'all') orders = orders.filter(o=>o.status===filter);
+  document.getElementById('ordersTable').innerHTML = orders.length ? ordersTableHTML(orders) : '<p style="color:var(--muted);padding:20px 0">No orders found.</p>';
+}
+
+function ordersTableHTML(orders) {
+  return `<table>
+    <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>${orders.map(o=>`
+      <tr>
+        <td><code style="font-size:12px;background:var(--bg);padding:2px 6px;border-radius:4px">#${o.id.slice(-8).toUpperCase()}</code></td>
+        <td>${o.userEmail||'—'}</td>
+        <td>${o.items.length} item${o.items.length!==1?'s':''}</td>
+        <td style="font-weight:700;color:var(--green)">₦${o.total.toLocaleString()}</td>
+        <td style="color:var(--muted);font-size:13px">${new Date(o.date).toLocaleDateString('en-NG')}</td>
+        <td><span class="badge badge-${o.status}">${o.status}</span></td>
+        <td>
+          <select onchange="updateStatus('${o.id}',this.value)" style="padding:5px 8px;border-radius:6px;border:1.5px solid var(--border);font-size:12px;font-family:inherit">
+            <option value="pending"    ${o.status==='pending'?'selected':''}>Pending</option>
+            <option value="processing" ${o.status==='processing'?'selected':''}>Processing</option>
+            <option value="shipped"    ${o.status==='shipped'?'selected':''}>Shipped</option>
+            <option value="delivered"  ${o.status==='delivered'?'selected':''}>Delivered</option>
+          </select>
+        </td>
+      </tr>`).join('')}
+    </tbody>
+  </table>`;
+}
+
+async function updateStatus(id, status) {
+  await db.updateOrderStatus(id, status);
+  toast('Order status updated ✓');
+}
+
+let editingProductId = null;
+
+async function renderProductsPage() {
+  const q = (document.getElementById('productSearch')?.value || '').toLowerCase();
+  const all = await db.getProducts();
+  const custom = db.getCustomProducts();
+  const combined = [...all, ...custom];
+  const filtered = q ? combined.filter(p=>p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)) : combined;
+  document.getElementById('productCount').textContent = `(${filtered.length})`;
+  if (!filtered.length) {
+    document.getElementById('productsTable').innerHTML = '<p style="color:var(--muted);padding:20px 0">No products found.</p>';
+    return;
+  }
+  document.getElementById('productsTable').innerHTML = `<table>
+    <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Source</th><th>Actions</th></tr></thead>
+    <tbody>${filtered.map(p=>`
+      <tr>
+        <td><img class="product-thumb" src="${p.img}" onerror="this.src='https://placehold.co/44x44/f3f4f6/9ca3af?text=img'" alt="${p.name}"></td>
+        <td class="td-name">${p.name}</td>
+        <td style="text-transform:capitalize;font-size:13px;color:var(--muted)">${p.category}</td>
+        <td style="font-weight:700;color:var(--green)">₦${Number(p.price).toLocaleString()}</td>
+        <td><span style="font-size:12px;padding:2px 8px;border-radius:999px;background:${p.custom?'#dbeafe':'#f3f4f6'};color:${p.custom?'#1e40af':'var(--muted)'}">${p.custom?'Custom':'Built-in'}</span></td>
+        <td class="td-actions">
+          ${p.custom?`
+            <button class="btn btn-secondary btn-sm" onclick="openEditProduct('${p.id}')">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">Delete</button>
+          `:'-'}
+        </td>
+      </tr>`).join('')}
+    </tbody>
+  </table>`;
+}
+
+function openAddProduct() {
+  editingProductId = null;
+  ['pm-name','pm-price','pm-img','pm-desc'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('pm-cat').value = '';
+  document.getElementById('pm-error').textContent = '';
+  document.getElementById('productModalTitle').textContent = 'Add Product';
+  document.getElementById('productModal').classList.remove('hidden');
+}
+
+async function openEditProduct(id) {
+  const custom = db.getCustomProducts();
+  const p = custom.find(x=>x.id===id);
+  if (!p) return;
+  editingProductId = id;
+  document.getElementById('pm-name').value  = p.name;
+  document.getElementById('pm-price').value = p.price;
+  document.getElementById('pm-cat').value   = p.category;
+  document.getElementById('pm-img').value   = p.img || '';
+  document.getElementById('pm-desc').value  = p.description || '';
+  document.getElementById('pm-error').textContent = '';
+  document.getElementById('productModalTitle').textContent = 'Edit Product';
+  document.getElementById('productModal').classList.remove('hidden');
+}
+
+function closeProductModal() {
+  document.getElementById('productModal').classList.add('hidden');
+}
+
+async function saveProduct() {
+  const name  = document.getElementById('pm-name').value.trim();
+  const price = parseFloat(document.getElementById('pm-price').value);
+  const cat   = document.getElementById('pm-cat').value;
+  const img   = document.getElementById('pm-img').value.trim() || 'https://placehold.co/400x300/f3e8ff/7714be?text=Product';
+  const desc  = document.getElementById('pm-desc').value.trim();
+  const errEl = document.getElementById('pm-error');
+  if (!name)         { errEl.textContent='Product name is required'; return; }
+  if (!price||price<=0) { errEl.textContent='Enter a valid price'; return; }
+  if (!cat)          { errEl.textContent='Select a category'; return; }
+  errEl.textContent = '';
+  if (editingProductId) {
+    await db.updateProduct(editingProductId, {name,price,category:cat,img,description:desc});
+    toast('Product updated ✓');
+  } else {
+    await db.addProduct({name,price,category:cat,img,description:desc});
+    toast('Product added ✓');
+  }
+  closeProductModal();
+  renderProductsPage();
+}
+
+async function deleteProduct(id) {
+  if (!confirm('Delete this product? This cannot be undone.')) return;
+  await db.deleteProduct(id);
+  toast('Product deleted');
+  renderProductsPage();
+}
+
+async function renderCustomers() {
+  const users = await db.getAdminUsers();
+  const customers = users.filter(u=>u.role!=='admin');
+  if (!customers.length) {
+    document.getElementById('customersTable').innerHTML = '<p style="color:var(--muted);padding:20px 0">No registered customers yet.</p>';
+    return;
+  }
+  document.getElementById('customersTable').innerHTML = `<table>
+    <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th></tr></thead>
+    <tbody>${customers.map(u=>`
+      <tr>
+        <td style="font-weight:600">${u.name}</td>
+        <td>${u.email}</td>
+        <td>${u.phone||'—'}</td>
+        <td style="color:var(--muted);font-size:13px">${u.createdAt?new Date(u.createdAt).toLocaleDateString('en-NG'):'—'}</td>
+      </tr>`).join('')}
+    </tbody>
+  </table>`;
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast show';
+  clearTimeout(t._t); t._t = setTimeout(()=>t.className='toast',3000);
+}
+</script>
+</body>
+</html>

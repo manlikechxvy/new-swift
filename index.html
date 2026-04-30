@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Swift Charge Accessories – Premium Phone Accessories Nigeria</title>
+
+  <meta name="description" content="Buy premium phone accessories in Nigeria. Chargers, Power Banks, Earbuds, Cases, Smart Watches. Fast delivery. Order on WhatsApp." />
+  <meta name="keywords" content="phone accessories Nigeria, power bank, earbuds, charger, phone case, Lagos accessories" />
+  <meta name="theme-color" content="#7714be" />
+
+  <meta property="og:title" content="Swift Charge Accessories" />
+  <meta property="og:description" content="Premium phone accessories. Chargers, Power Banks, Earbuds, Cases & Smart Watches." />
+  <meta property="og:image" content="images/swift-charge-accessories-logo.jpg" />
+  <meta property="og:type" content="website" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Swift Charge Accessories" />
+  <meta name="twitter:description" content="Premium phone accessories in Nigeria." />
+
+  <link rel="icon" type="image/jpeg" href="images/swift-charge-accessories-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo-wrap" href="#" onclick="showSection('home')">
+        <img src="images/swift-charge-accessories-logo.jpg" alt="Swift Charge Accessories Logo" class="logo-img" onerror="this.style.display='none'">
+        <span class="brand">Swift Charge</span>
+      </a>
+      <div class="header-right">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input id="siteSearch" class="search-input" type="search" placeholder="Search products…" aria-label="Search products">
+        </div>
+        <button class="icon-btn" onclick="toggleCart()" aria-label="Open cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="icon-btn" onclick="showSection('account')" aria-label="Account">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <ul class="nav-links">
+        <li><a href="#" onclick="showSection('home')" id="nav-home" class="active">Home</a></li>
+        <li><a href="#" onclick="showSection('shop')" id="nav-shop">Shop</a></li>
+        <li><a href="#" onclick="showSection('orders')" id="nav-orders">My Orders</a></li>
+        <li><a href="#" onclick="showSection('account')" id="nav-account">Account</a></li>
+        <li><a href="admin.html" target="_blank" id="nav-admin" style="display:none;">Admin ⚙</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero" id="heroSection">
+    <div class="hero-bg"></div>
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="hero-eyebrow">Nigeria's favourite accessories store</p>
+        <h1>Power Up <em>Every</em> Device</h1>
+        <p class="hero-sub">Chargers · Power Banks · Earbuds · Cases · Smart Watches</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" onclick="showSection('shop')">Shop Now</button>
+          <a class="btn btn-ghost btn-lg" href="https://wa.me/2348034498431" target="_blank">Chat on WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-badges">
+        <div class="badge-pill">⚡ Fast Delivery</div>
+        <div class="badge-pill">✓ Genuine Products</div>
+        <div class="badge-pill">💬 WhatsApp Support</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-content">
+
+    <div id="homeSection" class="content-section">
+
+      <div class="filter-bar" id="filterBar">
+        <div class="filter-scroll">
+          <button class="filter-btn active" data-cat="all">All Products</button>
+          <button class="filter-btn" data-cat="powerbank">Power Banks</button>
+          <button class="filter-btn" data-cat="earbuds">Earbuds</button>
+          <button class="filter-btn" data-cat="charger">Chargers</button>
+          <button class="filter-btn" data-cat="wireless charger">Wireless Chargers</button>
+          <button class="filter-btn" data-cat="car charger">Car Chargers</button>
+          <button class="filter-btn" data-cat="smartwatch">Smart Watches</button>
+          <button class="filter-btn" data-cat="bluetooth speaker">Speakers</button>
+          <button class="filter-btn" data-cat="phone-case">Phone Cases</button>
+          <button class="filter-btn" data-cat="cable">Cables</button>
+          <button class="filter-btn" data-cat="phone stand">Stands</button>
+          <button class="filter-btn" data-cat="ear-piece">Earpieces</button>
+          <button class="filter-btn" data-cat="mifi">MiFi</button>
+          <button class="filter-btn" data-cat="wifi">WiFi Router</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div id="resultsInfo" class="results-info">Loading products…</div>
+        <div class="sort-wrap">
+          <label for="sortSelect" class="sort-label">Sort:</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="default">Default</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="name-asc">Name: A → Z</option>
+          </select>
+        </div>
+      </div>
+
+      <section id="productsGrid" class="products-grid" aria-live="polite"></section>
+      <div id="pagination" class="pagination"></div>
+    </div>
+
+    <div id="accountSection" class="content-section hidden">
+      <div class="account-section">
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="showAuthTab('login')">Login</button>
+          <button class="auth-tab" onclick="showAuthTab('register')">Register</button>
+          <button class="auth-tab" onclick="showAuthTab('profile')" id="profileTab" style="display:none;">Profile</button>
+        </div>
+
+        <div id="loginForm" class="auth-form">
+          <h2 class="auth-title">Welcome back</h2>
+          <form id="loginFormEl" autocomplete="on">
+            <div class="form-group">
+              <label class="form-label" for="loginEmail">Email</label>
+              <input id="loginEmail" type="email" class="form-input" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="loginPassword">Password</label>
+              <input id="loginPassword" type="password" class="form-input" required autocomplete="current-password">
+            </div>
+            <div id="loginError" class="form-error" aria-live="polite"></div>
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
+          </form>
+        </div>
+
+        <div id="registerForm" class="auth-form hidden">
+          <h2 class="auth-title">Create account</h2>
+          <form id="registerFormEl" autocomplete="on">
+            <div class="form-group">
+              <label class="form-label" for="regName">Full Name</label>
+              <input id="regName" type="text" class="form-input" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regEmail">Email</label>
+              <input id="regEmail" type="email" class="form-input" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regPassword">Password</label>
+              <input id="regPassword" type="password" class="form-input" required minlength="6" placeholder="At least 6 characters" autocomplete="new-password">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regPhone">Phone Number</label>
+              <input id="regPhone" type="tel" class="form-input" required autocomplete="tel" placeholder="e.g. 08012345678">
+            </div>
+            <div id="registerError" class="form-error" aria-live="polite"></div>
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+          </form>
+        </div>
+
+        <div id="profileSection" class="auth-form hidden">
+          <div id="userProfile">
+            <div class="profile-avatar" id="profileAvatar"></div>
+            <h3 class="profile-name">Welcome, <span id="profileName"></span>!</h3>
+            <div class="profile-details">
+              <div class="profile-row">
+                <span class="profile-icon">✉</span>
+                <span id="profileEmail"></span>
+              </div>
+              <div class="profile-row">
+                <span class="profile-icon">📞</span>
+                <span id="profilePhone"></span>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button class="btn btn-primary" onclick="showSection('orders')">My Orders</button>
+              <button class="btn btn-secondary" onclick="logout()">Logout</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ordersSection" class="content-section hidden">
+      <h2 class="section-title">My Orders</h2>
+      <div id="ordersList" class="orders-list"></div>
+    </div>
+
+  </main>
+
+  <div id="productModal" class="modal-overlay hidden" onclick="closeModal(event)">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeProductModal()">×</button>
+      <div class="modal-inner">
+        <div class="modal-img-wrap">
+          <img id="modalImg" src="" alt="" onerror="this.src='images/placeholder.jpg'">
+        </div>
+        <div class="modal-info">
+          <span id="modalBadge" class="cat-badge"></span>
+          <h2 id="modalName"></h2>
+          <p id="modalPrice" class="modal-price"></p>
+          <div class="modal-actions">
+            <button class="btn btn-primary btn-lg" id="modalAddCart">Add to Cart</button>
+            <a class="btn btn-whatsapp btn-lg" id="modalBuyNow" href="#" target="_blank">Buy on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cartOverlay" class="cart-overlay" onclick="toggleCart(false)"></div>
+  <aside id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="close-btn" onclick="toggleCart(false)" aria-label="Close cart">×</button>
+    </div>
+    <div id="cartContent" class="cart-content"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Subtotal</span>
+        <span id="cartTotal">₦0</span>
+      </div>
+      <button id="place-order" class="btn btn-whatsapp checkout-btn">
+        <span>📲</span> Place Order on WhatsApp
+      </button>
+      <button id="clearCartBtn" class="btn btn-danger checkout-btn" style="margin-top:8px;">Clear Cart</button>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">Swift Charge</span>
+        <p class="footer-tagline">Premium accessories for every device.</p>
+      </div>
+      <div class="footer-contact">
+        <h4>Order &amp; Contact</h4>
+        <div class="social-links">
+          <a href="https://wa.me/2348034498431" target="_blank" class="social-btn whatsapp">WhatsApp</a>
+          <a href="https://www.facebook.com/SwiftChargeAccessories" target="_blank" class="social-btn facebook">Facebook</a>
+          <a href="https://www.instagram.com/SwiftChargeAccessories" target="_blank" class="social-btn instagram">Instagram</a>
+          <a href="mailto:swiftchargeaccessories@gmail.com" class="social-btn email">Email</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        &copy; <span id="year"></span> Swift Charge Accessories — All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
